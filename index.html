@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unfiltered Eco — Suleyman Amannazarov</title>
-<meta name="description" content="Unfiltered economics, politics, conversations, and whatever comes to mind. By Suleyman Amannazarov.">
+<title>Unfiltered Econ — Suleyman Amannazarov</title>
+<meta name="description" content="Conversations, notes, and questions on economics and politics for students, professionals, and scholars. By Suleyman Amannazarov.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -24,12 +24,13 @@ nav{display:flex;justify-content:space-between;align-items:center;height:64px}
 nav ul{display:flex;gap:28px;list-style:none;padding:0}
 nav ul a{text-decoration:none;color:var(--muted);font-size:15px;transition:color .2s}
 nav ul a:hover{color:var(--text)}
-.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:110px 0 70px}
-.hero h1{font:400 clamp(54px,9vw,112px)/.95 var(--serif);letter-spacing:-.02em}
-.type{margin:26px 0 34px;font-size:clamp(18px,2.2vw,24px);color:var(--muted);min-height:1.6em}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:110px 0 70px}
+.eyebrow{color:var(--accent);font-size:15px;font-weight:500;margin-bottom:10px}
+.hero h1{font:400 clamp(38px,5vw,62px)/1.08 var(--serif);letter-spacing:-.015em;max-width:18ch}
+.type{margin:22px 0 32px;font-size:clamp(17px,1.9vw,21px);color:var(--muted);min-height:1.6em;max-width:46ch}
 .type i{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.photo{aspect-ratio:4/5;width:100%;max-width:420px;justify-self:end;border-radius:22px;object-fit:cover;background:linear-gradient(160deg,#eceae2,#dfdcd2);border:1px solid var(--line)}
+.photo{aspect-ratio:4/5;width:100%;max-width:390px;justify-self:end;border-radius:22px;object-fit:cover;background:linear-gradient(160deg,#eceae2,#dfdcd2);border:1px solid var(--line)}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{padding:13px 26px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;font-size:15px;transition:border-color .2s,background .2s,color .2s}
 .btn.main{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -37,7 +38,7 @@ nav ul a:hover{color:var(--text)}
 section{padding:90px 0;border-top:1px solid var(--line)}
 .kicker{color:var(--accent);font-size:15px;font-weight:500;margin-bottom:8px}
 h2{font:400 clamp(36px,5vw,58px)/1.05 var(--serif);margin-bottom:12px}
-.sub{color:var(--muted);max-width:50ch;margin-bottom:44px}
+.sub{color:var(--muted);max-width:52ch;margin-bottom:44px}
 /* flip cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .flip{perspective:1000px;height:340px;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
@@ -65,128 +66,4 @@ h2{font:400 clamp(36px,5vw,58px)/1.05 var(--serif);margin-bottom:12px}
 .idea.open .body{display:block}
 /* now */
 .now{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;gap:20px;align-items:center;box-shadow:0 4px 20px rgba(22,22,26,.04)}
-.tile .lab{color:var(--muted);font-size:14px;margin-bottom:6px}
-.tile h3{font:400 26px/1.15 var(--serif)}
-.tile span{color:var(--muted);font-size:15px}
-.cover{flex:none;width:80px;height:116px;border-radius:6px;background:#eceae2;object-fit:cover}
-/* topics */
-.topics{display:flex;flex-wrap:wrap;gap:12px}
-.topics span{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:border-color .2s,color .2s}
-.topics span:hover{border-color:var(--accent);color:var(--accent)}
-/* contact */
-.mail{font:400 clamp(28px,5vw,54px) var(--serif);text-decoration:none;border-bottom:1px solid var(--accent)}
-.links{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
-.links a{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--muted);transition:.2s}
-.links a:hover{color:var(--text);border-color:var(--accent)}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media (max-width:760px){
- nav ul{gap:14px}nav ul a{font-size:14px}.logo{font-size:14px}
- .hero{grid-template-columns:1fr;padding-top:96px;gap:34px}
- .photo{order:-1;justify-self:start;max-width:260px}
- .idea button{grid-template-columns:1fr 28px}.idea time{grid-column:1/-1}.idea .body{padding-left:0}
-}
-</style>
-</head>
-<body>
-<header><div class="wrap"><nav aria-label="Main">
- <a class="logo" href="#home">UNFILTERED ECO</a>
- <ul><li><a href="#ideas">Ideas</a></li><li><a href="#interviews">Interviews</a></li><li><a href="#now">Now</a></li><li><a href="#contact">Hello</a></li></ul>
-</nav></div></header>
-
-<main>
-<div class="wrap hero" id="home">
- <div>
-  <h1>Suleyman Amannazarov</h1>
-  <p class="type"><span id="typed"></span><i aria-hidden="true"></i></p>
-  <div class="btns"><a class="btn main" href="#ideas">Read my ideas</a><a class="btn" href="#contact">Say hello</a></div>
- </div>
- <!-- Put your photo in images/me.jpg in your repo, then replace the div below with: <img class="photo" src="images/me.jpg" alt="Suleyman Amannazarov"> -->
- <div class="photo" role="img" aria-label="Suleyman Amannazarov photo placeholder"></div>
-</div>
-
-<section id="ideas"><div class="wrap">
- <p class="kicker">Writing</p><h2>Ideas</h2>
- <p class="sub">Short essays and notes on economics, politics, and what I’m thinking about. Click a title to read it.</p>
- <div id="ideaList"></div>
-</div></section>
-
-<section id="interviews"><div class="wrap">
- <p class="kicker">Conversations</p><h2>Interviews and podcasts</h2>
- <p class="sub">People I talked to and what I took from it.</p>
- <div class="grid" id="epGrid"></div>
- <p class="hint">Tip: click a card to flip it.</p>
-</div></section>
-
-<section id="now"><div class="wrap">
- <p class="kicker">Right now</p><h2>What I’m into</h2>
- <p class="sub">A live look at my desk and my headphones.</p>
- <div class="now">
-  <div class="tile"><div class="cover" aria-hidden="true"></div><div><div class="lab">Currently reading</div><h3>Book title goes here</h3><span>Author name</span></div></div>
-  <div class="tile"><div><div class="lab">Listening to</div><h3>Podcast or video title</h3><span>Channel name</span></div></div>
- </div>
- <h2 style="margin-top:64px;font-size:34px">Topics I care about</h2>
- <div class="topics" style="margin-top:18px"><span>Economics</span><span>Politics</span><span>History</span><span>Technology</span><span>Startups</span><span>Books</span></div>
-</div></section>
-
-<section id="contact"><div class="wrap">
- <p class="kicker">Get in touch</p><h2>Say hello.</h2>
- <p class="sub">No forms, no fuss. Write to me directly—I read everything.</p>
- <a class="mail" href="mailto:suleyman@amannazarov.com">suleyman@amannazarov.com</a>
- <div class="links">
-  <a href="https://www.linkedin.com/in/suleyman-amannazarov" target="_blank" rel="noopener">LinkedIn</a>
-  <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
-  <a href="https://x.com/yourhandle" target="_blank" rel="noopener">X (Twitter)</a>
-  <a href="https://t.me/yourhandle" target="_blank" rel="noopener">Telegram</a>
-  <a href="https://youtube.com/@yourhandle" target="_blank" rel="noopener">YouTube</a>
- </div>
-</div></section>
-</main>
-
-<footer><div class="wrap"><span>© <span id="yr"></span> Unfiltered Eco · amannazarov.com</span><span>Milan, Italy</span></div></footer>
-
-<script>
-/* ---------- EDIT YOUR CONTENT HERE ---------- */
-const tagline = "Unfiltered economics, conversations, and whatever comes to mind.";
-const ideas = [
- {date:"Dec 2026",title:"Why I started Unfiltered Eco",text:"Replace this with your first essay. A few paragraphs is plenty—each idea opens right in place so readers never leave the page."},
- {date:"Nov 2026",title:"What I learned from ten conversations",text:"A second sample idea. Copy one block like this to add more."},
- {date:"Oct 2026",title:"A question in economics I can’t stop thinking about",text:"A third sample idea. Delete any you don’t need."}
-];
-/* youtube = the video ID (the part after v= in a YouTube link) */
-const episodes = [
- {guest:"Guest name",title:"Episode title goes here",youtube:"dQw4w9WgXcQ",note:"What I took away from this conversation, in two or three sentences."},
- {guest:"Guest name",title:"Another conversation",youtube:"dQw4w9WgXcQ",note:"Your notes on the second episode."},
- {guest:"Guest name",title:"A third conversation",youtube:"dQw4w9WgXcQ",note:"Your notes on the third episode."}
-];
-/* -------------------------------------------- */
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-// typewriter (plays once on load)
-const t=document.getElementById('typed');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){t.textContent=tagline}
-else{let i=0;(function k(){t.textContent=tagline.slice(0,i++);if(i<=tagline.length)setTimeout(k,38)})()}
-
-document.getElementById('ideaList').innerHTML=ideas.map((x,n)=>`
- <article class="idea"><button aria-expanded="false" aria-controls="i${n}"><time>${esc(x.date)}</time><h3>${esc(x.title)}</h3><span class="plus" aria-hidden="true">+</span></button>
- <div class="body" id="i${n}"><p>${esc(x.text)}</p></div></article>`).join('');
-document.querySelectorAll('.idea button').forEach(b=>b.onclick=()=>{
- const o=b.closest('.idea').classList.toggle('open');b.setAttribute('aria-expanded',o)});
-
-document.getElementById('epGrid').innerHTML=episodes.map(e=>`
- <div class="flip" role="button" tabindex="0" aria-label="${esc(e.title)}. Press to flip.">
-  <div class="in">
-   <div class="face front"><img src="https://i.ytimg.com/vi/${esc(e.youtube)}/hqdefault.jpg" alt="" loading="lazy"><div><span class="guest">${esc(e.guest)}</span><h3>${esc(e.title)}</h3></div></div>
-   <div class="face back"><div><span class="guest">My notes</span><p style="margin-top:8px">${esc(e.note)}</p></div>
-    <a class="btn main" href="https://www.youtube.com/watch?v=${esc(e.youtube)}" target="_blank" rel="noopener">Watch episode</a></div>
-  </div></div>`).join('');
-document.querySelectorAll('.flip').forEach(c=>{
- const f=()=>c.classList.toggle('on');
- c.addEventListener('click',e=>{if(!e.target.closest('a'))f()});
- c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
-});
-document.getElementById('yr').textContent=new Date().getFullYear();
-</script>
-</body>
-</html>
+.tile{background:var(--card);border:1px solid var(--line);border-radius:1
