@@ -30,7 +30,14 @@ nav ul a:hover{color:var(--text)}
 .type{margin:22px 0 32px;font-size:clamp(17px,1.9vw,21px);color:var(--muted);min-height:1.6em;max-width:46ch}
 .type i{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.photo{aspect-ratio:4/5;width:100%;max-width:390px;justify-self:end;border-radius:22px;object-fit:cover;background:linear-gradient(160deg,#eceae2,#dfdcd2);border:1px solid var(--line)}
+
+/* Fancy pixel-art portrait frame */
+.portrait-box{position:relative;aspect-ratio:4/5;width:100%;max-width:390px;justify-self:end;border-radius:22px;overflow:hidden;background:#eceae2;border:1px solid var(--line);box-shadow:0 12px 34px rgba(22,22,26,.06);cursor:pointer}
+.portrait-box img,.portrait-box canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.portrait-box canvas{image-rendering:pixelated;image-rendering:crisp-edges;transition:opacity .45s ease;z-index:2}
+.portrait-box:hover canvas,.portrait-box.clear canvas{opacity:0}
+.portrait-badge{position:absolute;bottom:14px;right:14px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(246,245,240,.88);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--muted);pointer-events:none}
+
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{padding:13px 26px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;font-size:15px;transition:border-color .2s,background .2s,color .2s}
 .btn.main{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -85,7 +92,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (max-width:760px){
  nav ul{gap:14px}nav ul a{font-size:14px}.logo{font-size:14px}
  .hero{grid-template-columns:1fr;padding-top:96px;gap:34px}
- .photo{order:-1;justify-self:start;max-width:260px}
+ .portrait-box{order:-1;justify-self:start;max-width:260px}
  .idea button{grid-template-columns:1fr 28px}.idea time{grid-column:1/-1}.idea .body{padding-left:0}
 }
 </style>
@@ -104,9 +111,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <p class="type"><span id="typed"></span><i aria-hidden="true"></i></p>
   <div class="btns"><a class="btn main" href="#contact">Ask a question</a><a class="btn" href="#ideas">Read notes</a></div>
  </div>
- <!-- Upload your photo to images/me.jpg in GitHub, then replace the div below with:
- <img class="photo" src="images/me.jpg" alt="Suleyman Amannazarov"> -->
- <div class="photo" role="img" aria-label="Suleyman Amannazarov photo placeholder"></div>
+ <div class="portrait-box" id="portraitBox" role="button" tabindex="0" aria-label="Suleyman Amannazarov portrait — click or hover to toggle original photo">
+  <img id="portraitImg" src="me.jpg" alt="Suleyman Amannazarov">
+  <canvas id="pixelCanvas" aria-hidden="true"></canvas>
+  <span class="portrait-badge">Hover / tap</span>
+ </div>
 </div>
 
 <section id="ideas"><div class="wrap">
@@ -165,6 +174,35 @@ const episodes = [
 ];
 /* -------------------------------------------- */
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Pixel-art mosaic renderer for portrait
+const box=document.getElementById('portraitBox');
+const img=document.getElementById('portraitImg');
+const cvs=document.getElementById('pixelCanvas');
+function drawPixelPortrait(){
+ const w=44,h=55;
+ cvs.width=w;cvs.height=h;
+ const ctx=cvs.getContext('2d');
+ ctx.imageSmoothingEnabled=false;
+ const iw=img.naturalWidth||400,ih=img.naturalHeight||500;
+ const s=Math.min(iw/w,ih/h);
+ const sx=(iw-w*s)/2,sy=(ih-h*s)/2;
+ ctx.drawImage(img,sx,sy,w*s,h*s,0,0,w,h);
+ const d=ctx.getImageData(0,0,w,h);
+ for(let i=0;i<d.data.length;i+=4){
+  // blend into warm monochrome editorial palette (#eceae2 -> #16161a)
+  const lum=(0.299*d.data[i]+0.587*d.data[i+1]+0.114*d.data[i+2])/255;
+  const q=Math.round(lum*10)/10;
+  d.data[i]=Math.round(24+q*212);
+  d.data[i+1]=Math.round(24+q*210);
+  d.data[i+2]=Math.round(30+q*196);
+ }
+ ctx.putImageData(d,0,0);
+}
+if(img.complete&&img.naturalWidth)drawPixelPortrait();
+else img.addEventListener('load',drawPixelPortrait);
+box.addEventListener('click',()=>box.classList.toggle('clear'));
+box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();box.classList.toggle('clear')}});
 
 // typewriter (plays once on load)
 const t=document.getElementById('typed');
