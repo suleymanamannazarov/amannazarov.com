@@ -1,1034 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peer Notes — Suleyman Amannazarov</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <style>
-    :root {
-      --bg: #f6f5f0;
-      --surface: #fbfaf7;
-      --accent: #3b49df;
-      --accent-soft: rgba(59, 73, 223, 0.09);
-      --text: #181817;
-      --muted: #5b5a55;
-      --line: #dedbd2;
-      --serif: "Instrument Serif", Georgia, serif;
-      --reading: "Newsreader", Georgia, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --max: 920px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--reading);
-      font-size: 18px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header & Navigation */
-    header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(246, 245, 240, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 500;
-    }
-
-    .brand:hover {
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 7px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border-radius: 3px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      font-family: var(--sans);
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    nav a:hover,
-    nav a:focus-visible {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    /* Sections */
-    main section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    main section:last-of-type {
-      border-bottom: none;
-    }
-
-    .eyebrow {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 10px;
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(44px, 7vw, 68px);
-      line-height: 1.02;
-      letter-spacing: -0.01em;
-      margin: 0 0 18px;
-    }
-
-    h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(34px, 5vw, 48px);
-      line-height: 1.06;
-      margin: 0 0 12px;
-    }
-
-    .lead {
-      font-size: 19px;
-      color: var(--muted);
-      max-width: 64ch;
-      margin: 0 0 28px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 68px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .meta-line {
-      font-family: var(--sans);
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0 0 26px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-block;
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 18px;
-      border-radius: 4px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn:hover {
-      background: #2f3cc4;
-      border-color: #2f3cc4;
-      text-decoration: none;
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--accent);
-    }
-
-    .btn-secondary:hover {
-      background: var(--accent-soft);
-    }
-
-    /* Shared Chip / Button Control */
-    .chip-btn {
-      font-family: var(--sans);
-      font-size: 13px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .chip-btn.active,
-    .chip-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Interview Calendar */
-    .calendar-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 22px;
-      margin-top: 24px;
-    }
-
-    .calendar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .calendar-month {
-      font-family: var(--reading);
-      font-size: 22px;
-      font-weight: 500;
-    }
-
-    .calendar-sub {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .calendar-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-bottom: 6px;
-      font-family: var(--sans);
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-
-    .cal-day {
-      min-height: 44px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: transparent;
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cal-day.empty {
-      border-color: transparent;
-      background: transparent;
-      cursor: default;
-    }
-
-    .cal-day.has-event {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .cal-day.selected {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .cal-entry {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    .cal-entry-date {
-      font-family: var(--sans);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .cal-entry-title {
-      font-family: var(--reading);
-      font-size: 19px;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-
-    .cal-entry-note {
-      margin: 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    /* Map & Student Status */
-    .map-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 24px;
-      margin-top: 28px;
-      align-items: start;
-    }
-
-    .map-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 18px;
-    }
-
-    .map-caption {
-      font-family: var(--sans);
-      font-size: 12px;
-      color: var(--muted);
-      margin: 12px 0 0;
-    }
-
-    svg.world-map {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #efede6;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-    }
-
-    .map-land {
-      fill: #e2dfd5;
-      stroke: #c7c3b7;
-      stroke-width: 1;
-    }
-
-    .map-pin-group {
-      cursor: pointer;
-    }
-
-    .map-pin-ring {
-      fill: rgba(59, 73, 223, 0.18);
-      transition: r 0.18s ease;
-    }
-
-    .map-pin-dot {
-      fill: var(--accent);
-      stroke: #ffffff;
-      stroke-width: 1.8;
-    }
-
-    .map-pin-group.active .map-pin-dot {
-      fill: #181817;
-    }
-
-    .map-pin-group.active .map-pin-ring {
-      fill: rgba(59, 73, 223, 0.3);
-    }
-
-    .student-detail {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 22px;
-    }
-
-    .student-selector {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .status-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px 16px;
-      padding: 14px 0;
-      margin: 14px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .status-label {
-      display: block;
-      font-family: var(--sans);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-
-    .status-value {
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    /* Conversations with 1, 2, 3 placeholders */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 28px;
-    }
-
-    .conv-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .video-slot {
-      aspect-ratio: 16 / 10;
-      background: #eceae2;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--serif);
-      font-size: 40px;
-      color: var(--muted);
-    }
-
-    .conv-body {
-      padding: 18px;
-    }
-
-    .conv-guest {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--accent);
-      margin: 0 0 6px;
-    }
-
-    .conv-title {
-      font-family: var(--reading);
-      font-size: 19px;
-      font-weight: 500;
-      margin: 0 0 8px;
-      line-height: 1.3;
-    }
-
-    .conv-meta {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    /* Now & Signature */
-    .sig-block {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px dashed var(--line);
-      font-family: var(--reading);
-      font-size: 17px;
-    }
-
-    .sig-dash {
-      font-family: var(--sans);
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    /* Ask */
-    .contact-email {
-      display: inline-block;
-      font-family: var(--serif);
-      font-size: clamp(30px, 5vw, 44px);
-      line-height: 1.15;
-      color: var(--text);
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 4px;
-      margin: 14px 0 18px;
-    }
-
-    .contact-email:hover {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .note-sub {
-      margin: 0;
-      font-size: 16px;
-      color: var(--muted);
-    }
-
-    footer {
-      padding: 32px 0 48px;
-      border-top: 1px solid var(--line);
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 780px) {
-      .map-layout,
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peer Notes — Suleyman Amannazarov</title>
+<meta name="description" content="Student conversations, written down plainly. By Suleyman Amannazarov.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='8' fill='%233b49df'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-family='Georgia,serif' font-size='19' fill='white'%3EPN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#f6f5f0;--surface:#fbfaf7;--accent:#3b49df;--soft:rgba(59,73,223,.09);--text:#181817;--muted:#5b5a55;--line:#dedbd2;
+--serif:"Instrument Serif",Georgia,serif;--read:"Newsreader",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;--max:960px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.65 var(--read);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+/* header */
+header{position:sticky;top:0;z-index:1000;background:rgba(246,245,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--text);font:500 16px var(--sans)}
+.brand:hover{text-decoration:none}.brand svg{display:block;transition:transform .3s}.brand:hover svg{transform:rotate(-6deg) scale(1.05)}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{font:14px var(--sans);color:var(--muted);padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--accent);text-decoration:none;border-color:var(--accent)}
+/* type */
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 12px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0 0 14px;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7vw,70px);line-height:1.02}
+h2{font-size:clamp(34px,5vw,48px);line-height:1.06}
+h3{font-family:var(--read);font-weight:500;margin:0}
+.lead{font-size:19px;color:var(--muted);max-width:64ch;margin:0 0 26px}
+.meta{font:14px var(--sans);color:var(--muted);margin:0 0 26px}
+.btn{display:inline-block;font:500 14px var(--sans);padding:10px 18px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.btn:hover{background:#2f3cc4;text-decoration:none}.btn.alt{background:transparent;color:var(--accent)}.btn.alt:hover{background:var(--soft)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.chip{font:13px var(--sans);padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.chip:hover,.chip.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px}
+/* about */
+#about{padding-top:84px}
+.about-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.about-cols div{border-top:2px solid var(--accent);padding-top:12px}
+.about-cols h3{font-size:19px;margin-bottom:4px}.about-cols p{margin:0;font-size:16px;color:var(--muted)}
+/* blog */
+.post{border-top:1px solid var(--line)}.post:last-child{border-bottom:1px solid var(--line)}
+.post summary{list-style:none;cursor:pointer;padding:22px 34px 22px 0;position:relative}
+.post summary::-webkit-details-marker{display:none}
+.post summary::after{content:"+";position:absolute;right:4px;top:22px;font:300 28px/1 var(--sans);color:var(--accent);transition:transform .25s}
+.post[open] summary::after{transform:rotate(45deg)}
+.post time{font:13px var(--sans);color:var(--muted)}
+.post h3{font-size:24px;margin:2px 0 4px}.post summary p{margin:0;color:var(--muted);font-size:16px}
+.post-body{padding:0 0 26px;max-width:64ch;color:var(--muted)}
+/* map */
+.sub{font:500 13px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:48px 0 14px}
+.map-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:stretch}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:470px;background:#e9e7df}
+#map{position:absolute;inset:0;font-family:var(--sans)}
+.map-fail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font:14px var(--sans);color:var(--muted)}
+.pin{background:none;border:0}
+.pin span{position:relative;display:block;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2.5px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.pin span::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ping 2.2s ease-out infinite}
+.pin.home span{background:#fff;border:3px solid var(--accent);width:13px;height:13px;margin:1.5px}
+.pin.home span::before{animation:none}
+@keyframes ping{0%{transform:scale(.5);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.route{stroke-dasharray:7 9;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.leaflet-tooltip{font:500 12px var(--sans);border-radius:4px;border-color:var(--line)}
+.who{display:flex;flex-direction:column}
+.who .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.who h3{font-size:24px;margin-bottom:6px}
+.who p{margin:0;font-size:16px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:14px 0;margin:16px 0;border-block:1px solid var(--line)}
+.grid2 small{display:block;font:11px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.grid2 b{font:500 14px var(--sans)}
+#empty{color:var(--muted);font-size:16px}
+/* talks */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.slot{position:relative;aspect-ratio:16/10;background:#eceae2;border:0;border-bottom:1px solid var(--line);width:100%;display:grid;place-items:center;font:40px var(--serif);color:var(--muted);padding:0}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+button.slot{cursor:pointer}
+.play{position:relative;width:52px;height:52px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.play::after{content:"";border-left:15px solid #fff;border-block:9px solid transparent;margin-left:4px}
+.card iframe{display:block;width:100%;aspect-ratio:16/10;border:0}
+.card .b{padding:18px}.card .g{font:13px var(--sans);color:var(--accent);margin:0 0 6px}
+.card h3{font-size:19px;line-height:1.3;margin-bottom:8px}.card .m{font:13px var(--sans);color:var(--muted);margin:0}
+/* calendar */
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#cal-label{font:500 22px var(--read)}.cal-note{font:13px var(--sans);color:var(--muted)}
+.wd,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{font:12px var(--sans);color:var(--muted);text-align:center;margin-bottom:6px}
+.d{min-height:44px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--text);font:14px var(--sans);cursor:pointer}
+.d.e{border-color:transparent;cursor:default}
+.d.ev{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:500}
+.d.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.entry{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.entry .dt{font:12px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:4px}
+.entry .t{font:500 19px var(--read)}.entry p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+/* now */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile small{font:12px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.tile h3{font-size:20px;margin:6px 0 4px}.tile p{margin:0;font-size:15px;color:var(--muted)}
+/* contact + footer */
+.mail{display:inline-block;font:clamp(30px,5vw,46px)/1.15 var(--serif);color:var(--text);border-bottom:2px solid var(--accent);padding-bottom:4px;margin:6px 0 0}
+.mail:hover{color:var(--accent);text-decoration:none}
+section:last-of-type{border-bottom:0}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;font:13px var(--sans);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.soc{display:flex;gap:12px}
+.soc a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);transition:.2s}
+.soc a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.soc svg{width:17px;height:17px}
+@media(max-width:780px){
+ section{padding:60px 0}.about-cols,.cards,.tiles,.map-layout{grid-template-columns:1fr}
+ .mapbox{min-height:360px}nav{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">PN</span>
-        <span>Peer Notes</span>
-      </a>
-      <nav aria-label="Primary">
-        <a href="#schedule">Schedule</a>
-        <a href="#students">Students</a>
-        <a href="#now">Now</a>
-        <a href="#ask">Ask</a>
-      </nav>
-    </div>
-  </header>
+<header><div class="nav">
+ <a class="brand" href="#about" aria-label="Peer Notes, home">
+  <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+   <path d="M6 4h22l8 8v24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#3b49df"/>
+   <path d="M28 4v6a2 2 0 0 0 2 2h6z" fill="#fff" fill-opacity=".38"/>
+   <text x="19.5" y="29" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="21" fill="#fff" letter-spacing="-.5">PN</text>
+  </svg>
+  <span>Peer Notes</span>
+ </a>
+ <nav aria-label="Primary">
+  <a href="#about">About</a><a href="#blog">Blog</a><a href="#talks">Talks</a><a href="#now">Now</a><a href="#contact">Contact</a>
+ </nav>
+</div></header>
 
-  <div class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">Peer Notes</p>
-      <h1>Student conversations, written down plainly.</h1>
-      <p class="lead">
-        Short interviews and notes with students about why they chose their degree, what the
-        coursework is actually like, and what they suggest to others—starting with students and
-        expanding to academic and professional guests over time.
-      </p>
-      <p class="meta-line">
-        Suleyman Amannazarov / Master's student in EPS — University of Milan, DEMM
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="#students">View students &amp; map</a>
-        <a class="btn btn-secondary" href="#ask">Write a question</a>
-      </div>
+<main>
+<!-- ABOUT -->
+<section id="about"><div class="wrap">
+ <p class="eyebrow">Peer Notes</p>
+ <h1>Student conversations, written down plainly.</h1>
+ <p class="lead">Short interviews and notes with students about why they chose their degree, what the coursework is actually like, and what they suggest to others. It starts with students and will grow to academic and professional guests.</p>
+ <p class="meta">Suleyman Amannazarov · Master’s student in EPS · University of Milan, DEMM</p>
+ <div class="row"><a class="btn" href="#talks">See the conversations</a><a class="btn alt" href="#contact">Write a question</a></div>
+ <div class="about-cols">
+  <div><h3>Who I am</h3><p>A Master’s student in Economics and Political Science at the University of Milan. Replace this with two sentences about you.</p></div>
+  <div><h3>Why Peer Notes</h3><p>Choosing a degree is easier when you hear from people already studying it. These are those honest conversations.</p></div>
+  <div><h3>How it works</h3><p>I record a short talk, write notes, and publish both here, with the student’s place on the map.</p></div>
+ </div>
+</div></section>
+
+<!-- BLOG -->
+<section id="blog"><div class="wrap">
+ <p class="eyebrow">Blog</p><h2>Notes and ideas</h2>
+ <p class="lead">Short writing on studying, research and what I learn from each conversation. Click a title to read it.</p>
+ <div id="posts"></div>
+</div></section>
+
+<!-- TALKS -->
+<section id="talks"><div class="wrap">
+ <p class="eyebrow">Talks</p><h2>Conversations with students</h2>
+ <p class="lead">Where the students I talk to study, and where they come from. Pick a name or a pin to see their route.</p>
+
+ <div class="map-layout">
+  <div class="mapbox"><div id="map" role="region" aria-label="Interactive map of interviewed students"></div>
+   <div class="map-fail" id="mapfail">The map could not load. Check your internet connection and refresh.</div></div>
+  <aside class="panel who" aria-live="polite">
+   <div class="chips" id="chips" role="group" aria-label="Choose a student"></div>
+   <div id="empty">Select a student to see where they come from and where they study. Hollow dot is home, filled dot is where they study now.</div>
+   <div id="card" hidden>
+    <h3 id="s-name"></h3><p id="s-sum"></p>
+    <div class="grid2">
+     <div><small>Year</small><b id="s-year"></b></div><div><small>Degree</small><b id="s-deg"></b></div>
+     <div><small>University</small><b id="s-uni"></b></div><div><small>From</small><b id="s-from"></b></div>
     </div>
+    <p id="s-tip"></p>
+   </div>
+  </aside>
+ </div>
+
+ <p class="sub">Videos</p>
+ <div class="cards" id="talkCards"></div>
+
+ <p class="sub">Interview calendar</p>
+ <div class="panel">
+  <div class="cal-top">
+   <div><div id="cal-label"></div><div class="cal-note">Highlighted dates have a planned session or notes.</div></div>
+   <div class="row" style="gap:8px"><button class="chip" id="prev" type="button">Previous</button><button class="chip" id="next" type="button">Next</button></div>
   </div>
+  <div class="wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  <div class="days" id="days"></div>
+  <div class="entry" aria-live="polite"><div class="dt" id="e-date"></div><div class="t" id="e-title"></div><p id="e-note"></p></div>
+ </div>
+</div></section>
 
-  <main>
-    <!-- Interview Calendar -->
-    <section id="schedule">
-      <div class="wrap">
-        <p class="eyebrow">Schedule</p>
-        <h2>Interview calendar</h2>
-        <p class="lead">
-          Planned student conversations, recording dates, and notes in progress.
-        </p>
+<!-- NOW -->
+<section id="now"><div class="wrap">
+ <p class="eyebrow">Now</p><h2>Current focus</h2>
+ <p class="lead">Setting up Peer Notes, collecting the first student conversations, and keeping the site simple while I record and write.</p>
+ <div class="tiles">
+  <div class="panel tile"><small>Recording</small><h3>First student interviews</h3><p>Three sessions planned this month.</p></div>
+  <div class="panel tile"><small>Writing</small><h3>Notes from each talk</h3><p>One short post per conversation.</p></div>
+  <div class="panel tile"><small>Reading</small><h3>Book or paper title</h3><p>Replace with what you’re reading.</p></div>
+ </div>
+</div></section>
 
-        <div class="calendar-panel">
-          <div class="calendar-top">
-            <div>
-              <div class="calendar-month" id="cal-month-label">December 2026</div>
-              <div class="calendar-sub">Dates marked in indigo indicate planned sessions or notes.</div>
-            </div>
-            <div class="calendar-controls">
-              <button type="button" class="chip-btn" id="cal-prev">Previous</button>
-              <button type="button" class="chip-btn" id="cal-next">Next</button>
-            </div>
-          </div>
+<!-- CONTACT -->
+<section id="contact"><div class="wrap">
+ <p class="eyebrow">Contact</p><h2>Bring a question.</h2>
+ <p class="lead">If you are a student with a perspective to share, or you have a question about studying, research or a conversation on this page, write to me by email.</p>
+ <a class="mail" href="mailto:suleyman@amannazarov.com">suleyman@amannazarov.com</a>
+</div></section>
+</main>
 
-          <div class="cal-weekdays" aria-hidden="true">
-            <span>Mon</span>
-            <span>Tue</span>
-            <span>Wed</span>
-            <span>Thu</span>
-            <span>Fri</span>
-            <span>Sat</span>
-            <span>Sun</span>
-          </div>
+<footer><div class="wrap">
+ <span>© <span id="yr"></span> Peer Notes · amannazarov.com</span>
+ <div class="soc">
+  <a href="https://www.linkedin.com/in/yourhandle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>LinkedIn</a>
+  <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+ </div>
+</div></footer>
 
-          <div class="cal-grid" id="cal-grid" role="grid" aria-label="Interview calendar"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ================= EDIT YOUR CONTENT HERE ================= */
+const posts=[
+ {date:"Dec 2026",title:"Why I started Peer Notes",excerpt:"The idea behind recording student conversations.",body:"Replace this with your post. A few paragraphs is plenty."},
+ {date:"Dec 2026",title:"What to ask before choosing a degree",excerpt:"Questions that students rarely get asked.",body:"A second sample post. Copy a block to add more."},
+ {date:"Nov 2026",title:"Notes from the first interview",excerpt:"What stood out in the first conversation.",body:"A third sample post. Delete any you don’t need."}
+];
+/* from / to = [latitude, longitude]. 'to' is where they study now. */
+const students={
+ milan:{name:"A. Rossi",short:"Milan",sum:"Focused on empirical policy evaluation and quantitative methods in public economics.",year:"Year 1 (Master’s)",deg:"Economics & Political Science",uni:"University of Milan",from_:"Turin, Italy",tip:"Build comfort with basic data analysis and clear writing before term begins.",from:[45.0703,7.6869],to:[45.4642,9.19]},
+ warsaw:{name:"K. Nowak",short:"Warsaw",sum:"Interested in European institutions, public administration and comparative policy.",year:"Year 3 (Bachelor’s)",deg:"Public Policy",uni:"University of Warsaw",from_:"Gdańsk, Poland",tip:"Read primary policy reports alongside textbooks to see how concepts appear in practice.",from:[54.352,18.6466],to:[52.2297,21.0122]},
+ tashkent:{name:"D. Karimov",short:"Tashkent",sum:"Studying applied economics, trade flows and development questions across Central Asia.",year:"Year 2 (Bachelor’s)",deg:"Applied Economics",uni:"Westminster International University in Tashkent",from_:"Samarkand, Uzbekistan",tip:"Keep short notes after lectures on what felt unclear and bring them to office hours.",from:[39.6542,66.9597],to:[41.2995,69.2401]}
+};
+/* youtube = the video ID (after v= in the link). Leave "" until the video is ready. */
+const talks=[
+ {guest:"Student note 01",title:"Choosing policy and economics after undergraduate study",youtube:""},
+ {guest:"Student note 02",title:"What first-year coursework actually requires",youtube:""},
+ {guest:"Student note 03",title:"Practical advice for incoming students",youtube:""}
+];
+const events={
+ "2026-12-08":{title:"Interview 01 — Degree choice & first-year coursework",note:"Recording session and initial note outline."},
+ "2026-12-15":{title:"Interview 02 — Study habits & seminars",note:"Drafting notes and checking audio clarity."},
+ "2026-12-22":{title:"Interview 03 — Advice for incoming students",note:"Finalizing takeaways before publishing."}
+};
+/* ========================================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('yr').textContent=new Date().getFullYear();
 
-          <div class="cal-entry" id="cal-entry" aria-live="polite">
-            <div class="cal-entry-date" id="cal-entry-date">Select a date</div>
-            <div class="cal-entry-title" id="cal-entry-title">No session scheduled</div>
-            <p class="cal-entry-note" id="cal-entry-note">
-              Click any highlighted date to view what is planned.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+/* blog */
+$('posts').innerHTML=posts.map(p=>`<details class="post"><summary><time>${esc(p.date)}</time><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></summary><div class="post-body"><p>${esc(p.body)}</p></div></details>`).join('');
 
-    <!-- Students & Map -->
-    <section id="students">
-      <div class="wrap">
-        <p class="eyebrow">Students</p>
-        <h2>Map &amp; student profiles</h2>
-        <p class="lead">
-          Where interviewed students are from, alongside their current year, degree, and university.
-          Select a pin or name to inspect their status.
-        </p>
+/* video cards */
+$('talkCards').innerHTML=talks.map((t,i)=>`<article class="card">${t.youtube
+ ?`<button class="slot" data-id="${esc(t.youtube)}" aria-label="Play ${esc(t.title)}"><img src="https://i.ytimg.com/vi/${esc(t.youtube)}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button>`
+ :`<div class="slot" aria-label="Video ${i+1} coming soon">${i+1}</div>`}
+ <div class="b"><p class="g">${esc(t.guest)}</p><h3>${esc(t.title)}</h3><p class="m">${t.youtube?'Watch here':'Video coming soon'}</p></div></article>`).join('');
+document.querySelectorAll('button.slot').forEach(b=>b.onclick=()=>{
+ const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1`;
+ f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.replaceWith(f)});
 
-        <div class="map-layout">
-          <div class="map-panel">
-            <svg
-              class="world-map"
-              viewBox="0 0 800 410"
-              role="img"
-              aria-label="Map showing locations of interviewed students"
-            >
-              <!-- Simplified stylized landmasses -->
-              <path
-                class="map-land"
-                d="M75,85 L185,72 L235,105 L215,155 L175,185 L135,175 L95,135 Z"
-              />
-              <path
-                class="map-land"
-                d="M165,195 L220,205 L255,255 L235,335 L195,365 L175,310 L180,245 Z"
-              />
-              <path
-                class="map-land"
-                d="M365,78 L455,70 L480,108 L450,142 L385,140 L360,112 Z"
-              />
-              <path
-                class="map-land"
-                d="M365,158 L445,155 L485,205 L465,295 L415,320 L380,265 L355,205 Z"
-              />
-              <path
-                class="map-land"
-                d="M485,82 L655,75 L725,115 L695,175 L615,195 L525,175 L485,135 Z"
-              />
-              <path
-                class="map-land"
-                d="M615,255 L695,250 L725,295 L685,330 L625,315 Z"
-              />
+/* map + students */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let map=null,layer=null;
+const keys=Object.keys(students);
+const allBounds=()=>L.latLngBounds(keys.map(k=>students[k].to));
+function go(b,max){ if(reduce) map.fitBounds(b,{padding:[60,60],maxZoom:max,animate:false}); else map.flyToBounds(b,{padding:[60,60],maxZoom:max,duration:1.6}); }
+function arc(a,b){ // curved line between two [lat,lng] points
+ const x1=a[1],y1=a[0],x2=b[1],y2=b[0],dx=x2-x1,dy=y2-y1,cx=(x1+x2)/2-dy*.2,cy=(y1+y2)/2+dx*.2,pts=[];
+ for(let i=0;i<=40;i++){const t=i/40,u=1-t;pts.push([u*u*y1+2*u*t*cy+t*t*y2,u*u*x1+2*u*t*cx+t*t*x2])}
+ return pts;
+}
+const icon=cls=>L.divIcon({className:'pin '+cls,html:'<span></span>',iconSize:[19,19],iconAnchor:[9.5,9.5]});
 
-              <!-- Student Pins -->
-              <g
-                class="map-pin-group active"
-                data-student="milan"
-                transform="translate(418, 118)"
-              >
-                <circle class="map-pin-ring" r="14" />
-                <circle class="map-pin-dot" r="5.5" />
-              </g>
+$('chips').innerHTML=`<button class="chip on" data-k="all" type="button">All</button>`+keys.map(k=>`<button class="chip" data-k="${k}" type="button">${esc(students[k].name)}</button>`).join('');
+const chips=document.querySelectorAll('#chips .chip');
 
-              <g
-                class="map-pin-group"
-                data-student="warsaw"
-                transform="translate(442, 102)"
-              >
-                <circle class="map-pin-ring" r="14" />
-                <circle class="map-pin-dot" r="5.5" />
-              </g>
+function pick(k){
+ chips.forEach(c=>c.classList.toggle('on',c.dataset.k===k));
+ if(layer)layer.clearLayers();
+ if(k==='all'){ $('card').hidden=true;$('empty').hidden=false; if(map)go(allBounds(),5); return; }
+ const s=students[k];
+ $('empty').hidden=true;$('card').hidden=false;
+ $('s-name').textContent=s.name;$('s-sum').textContent=s.sum;$('s-year').textContent=s.year;$('s-deg').textContent=s.deg;
+ $('s-uni').textContent=s.uni;$('s-from').textContent=s.from_;$('s-tip').innerHTML='<strong>Suggestion:</strong> '+esc(s.tip);
+ if(!map)return;
+ L.polyline(arc(s.from,s.to),{color:'#3b49df',weight:2.5,className:'route'}).addTo(layer);
+ L.marker(s.from,{icon:icon('home'),keyboard:false}).addTo(layer).bindTooltip('Home: '+s.from_,{direction:'top',offset:[0,-8]});
+ go(L.latLngBounds([s.from,s.to]),7);
+}
+chips.forEach(c=>c.onclick=()=>pick(c.dataset.k));
 
-              <g
-                class="map-pin-group"
-                data-student="tashkent"
-                transform="translate(556, 128)"
-              >
-                <circle class="map-pin-ring" r="14" />
-                <circle class="map-pin-dot" r="5.5" />
-              </g>
-            </svg>
-            <p class="map-caption">
-              Pins mark student origins and active study locations. Placeholder entries shown until
-              full profiles are added.
-            </p>
-          </div>
+if(window.L){
+ map=L.map('map',{scrollWheelZoom:false,minZoom:2,worldCopyJump:true,zoomSnap:.5});
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+ layer=L.layerGroup().addTo(map);
+ keys.forEach(k=>{const s=students[k];
+  L.marker(s.to,{icon:icon(''),title:s.name}).addTo(map).bindTooltip(s.name+' · '+s.short,{direction:'top',offset:[0,-8]}).on('click',()=>pick(k));});
+ map.fitBounds(allBounds(),{padding:[50,50]});
+ map.on('click',()=>map.scrollWheelZoom.enable());
+ map.on('mouseout',()=>map.scrollWheelZoom.disable());
+ setTimeout(()=>map.invalidateSize(),400);
+}else{ $('mapfail').style.display='flex'; }
 
-          <aside class="student-detail" aria-live="polite">
-            <div class="student-selector" role="group" aria-label="Select student">
-              <button type="button" class="chip-btn active" data-student="milan">
-                A. Rossi
-              </button>
-              <button type="button" class="chip-btn" data-student="warsaw">
-                K. Nowak
-              </button>
-              <button type="button" class="chip-btn" data-student="tashkent">
-                D. Karimov
-              </button>
-            </div>
+/* calendar */
+let vy=2026,vm=11,sel="2026-12-08";
+const pad=n=>String(n).padStart(2,'0');
+function show(k){
+ sel=k;const e=events[k];
+ $('e-date').textContent=k;$('e-title').textContent=e?e.title:'No interview scheduled';
+ $('e-note').textContent=e?e.note:'Open date. No recording or note planned yet.';
+ document.querySelectorAll('.d[data-d]').forEach(b=>b.classList.toggle('sel',b.dataset.d===sel));
+}
+function render(){
+ const g=$('days');g.innerHTML='';
+ const first=new Date(vy,vm,1),n=new Date(vy,vm+1,0).getDate(),off=(first.getDay()+6)%7;
+ $('cal-label').textContent=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ for(let i=0;i<off;i++){const d=document.createElement('div');d.className='d e';g.appendChild(d)}
+ for(let d=1;d<=n;d++){
+  const k=`${vy}-${pad(vm+1)}-${pad(d)}`,b=document.createElement('button');
+  b.type='button';b.className='d'+(events[k]?' ev':'')+(k===sel?' sel':'');b.textContent=d;b.dataset.d=k;
+  b.onclick=()=>show(k);g.appendChild(b);
+ }
+}
+$('prev').onclick=()=>{vm--;if(vm<0){vm=11;vy--}render()};
+$('next').onclick=()=>{vm++;if(vm>11){vm=0;vy++}render()};
+render();show(sel);
 
-            <h3 id="student-name" style="margin: 0 0 6px; font-family: var(--reading); font-size: 22px; font-weight: 500;">
-              A. Rossi
-            </h3>
-            <p id="student-summary" style="margin: 0; font-size: 16px; color: var(--muted);">
-              Focused on empirical policy evaluation and quantitative methods in public economics.
-            </p>
-
-            <div class="status-grid">
-              <div>
-                <span class="status-label">Year</span>
-                <span class="status-value" id="student-year">Year 1 (Master's)</span>
-              </div>
-              <div>
-                <span class="status-label">Degree</span>
-                <span class="status-value" id="student-degree">Economics &amp; Political Science</span>
-              </div>
-              <div>
-                <span class="status-label">University</span>
-                <span class="status-value" id="student-uni">University of Milan</span>
-              </div>
-              <div>
-                <span class="status-label">From</span>
-                <span class="status-value" id="student-origin">Turin, Italy</span>
-              </div>
-            </div>
-
-            <p id="student-suggestion" style="margin: 0; font-size: 15px;">
-              <strong>Suggestion:</strong> Build comfort with basic data analysis and clear writing before term begins.
-            </p>
-          </aside>
-        </div>
-
-        <!-- Conversations with numbered video slots 1, 2, 3 -->
-        <div class="cards-grid">
-          <article class="conv-card">
-            <div class="video-slot" aria-label="Video slot 1">1</div>
-            <div class="conv-body">
-              <p class="conv-guest">Student note 01</p>
-              <h3 class="conv-title">Choosing policy and economics after undergraduate study</h3>
-              <p class="conv-meta">Video placeholder — upload pending</p>
-            </div>
-          </article>
-
-          <article class="conv-card">
-            <div class="video-slot" aria-label="Video slot 2">2</div>
-            <div class="conv-body">
-              <p class="conv-guest">Student note 02</p>
-              <h3 class="conv-title">What first-year coursework actually requires</h3>
-              <p class="conv-meta">Video placeholder — upload pending</p>
-            </div>
-          </article>
-
-          <article class="conv-card">
-            <div class="video-slot" aria-label="Video slot 3">3</div>
-            <div class="conv-body">
-              <p class="conv-guest">Student note 03</p>
-              <h3 class="conv-title">Practical advice for incoming students</h3>
-              <p class="conv-meta">Video placeholder — upload pending</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Now -->
-    <section id="now">
-      <div class="wrap">
-        <p class="eyebrow">Now</p>
-        <h2>Current focus</h2>
-        <p class="lead">
-          Setting up the structure for Peer Notes, collecting early student conversations, and
-          keeping the site simple while recording and writing notes.
-        </p>
-
-        <div class="sig-block">
-          <div class="sig-dash">--</div>
-          <div>Suleyman Amannazarov/ Master's student in EPS</div>
-          <div>University of Milan, DEMM</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ask -->
-    <section id="ask">
-      <div class="wrap">
-        <p class="eyebrow">Ask</p>
-        <h2>Bring a question.</h2>
-        <p class="lead">
-          If you are a student with a perspective to share, or someone with a question about
-          studying, research, or a conversation on this page, write directly by email.
-        </p>
-
-        <a class="contact-email" href="mailto:suleyman@amannazarov.com">
-          suleyman@amannazarov.com
-        </a>
-
-        <p class="note-sub">
-          Direct email to suleyman@amannazarov.com.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>Peer Notes [PN] — amannazarov.com</span>
-    <span>Suleyman Amannazarov / University of Milan, DEMM</span>
-  </footer>
-
-  <script>
-    /* Interview Calendar Data & Logic */
-    const interviewEvents = {
-      "2026-12-08": {
-        title: "Interview 01 — Degree choice & first-year coursework",
-        note: "Recording session and initial note outline."
-      },
-      "2026-12-15": {
-        title: "Interview 02 — Study habits & seminars",
-        note: "Drafting notes and checking audio clarity."
-      },
-      "2026-12-22": {
-        title: "Interview 03 — Advice for incoming students",
-        note: "Finalizing takeaways before publishing."
-      }
-    };
-
-    const calGrid = document.getElementById("cal-grid");
-    const calMonthLabel = document.getElementById("cal-month-label");
-    const calPrev = document.getElementById("cal-prev");
-    const calNext = document.getElementById("cal-next");
-    const entryDateEl = document.getElementById("cal-entry-date");
-    const entryTitleEl = document.getElementById("cal-entry-title");
-    const entryNoteEl = document.getElementById("cal-entry-note");
-
-    let viewYear = 2026;
-    let viewMonth = 11; // December 2026
-    let selectedKey = "2026-12-08";
-
-    function pad(n) {
-      return String(n).padStart(2, "0");
-    }
-
-    function showEventDetails(key, fallbackDateText) {
-      selectedKey = key;
-      const ev = interviewEvents[key];
-      if (ev) {
-        entryDateEl.textContent = key;
-        entryTitleEl.textContent = ev.title;
-        entryNoteEl.textContent = ev.note;
-      } else {
-        entryDateEl.textContent = fallbackDateText || key;
-        entryTitleEl.textContent = "No interview scheduled";
-        entryNoteEl.textContent = "Open date — no recording or note planned yet.";
-      }
-
-      document.querySelectorAll(".cal-day[data-date]").forEach((btn) => {
-        btn.classList.toggle("selected", btn.dataset.date === selectedKey);
-      });
-    }
-
-    function renderCalendar() {
-      calGrid.innerHTML = "";
-      const firstDay = new Date(viewYear, viewMonth, 1);
-      const lastDay = new Date(viewYear, viewMonth + 1, 0);
-      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
-      const totalDays = lastDay.getDate();
-
-      calMonthLabel.textContent = firstDay.toLocaleDateString("en-US", {
-        month: "long",
-        year: "numeric"
-      });
-
-      for (let i = 0; i < startOffset; i++) {
-        const blank = document.createElement("div");
-        blank.className = "cal-day empty";
-        calGrid.appendChild(blank);
-      }
-
-      for (let day = 1; day <= totalDays; day++) {
-        const key = `${viewYear}-${pad(viewMonth + 1)}-${pad(day)}`;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cal-day";
-        btn.textContent = day;
-        btn.dataset.date = key;
-
-        if (interviewEvents[key]) {
-          btn.classList.add("has-event");
-        }
-        if (key === selectedKey) {
-          btn.classList.add("selected");
-        }
-
-        btn.addEventListener("click", () => showEventDetails(key));
-        calGrid.appendChild(btn);
-      }
-    }
-
-    calPrev.addEventListener("click", () => {
-      viewMonth--;
-      if (viewMonth < 0) {
-        viewMonth = 11;
-        viewYear--;
-      }
-      renderCalendar();
-    });
-
-    calNext.addEventListener("click", () => {
-      viewMonth++;
-      if (viewMonth > 11) {
-        viewMonth = 0;
-        viewYear++;
-      }
-      renderCalendar();
-    });
-
-    renderCalendar();
-    showEventDetails(selectedKey);
-
-    /* Student Map & Status Data */
-    const students = {
-      milan: {
-        name: "A. Rossi",
-        summary:
-          "Focused on empirical policy evaluation and quantitative methods in public economics.",
-        year: "Year 1 (Master's)",
-        degree: "Economics & Political Science",
-        uni: "University of Milan",
-        origin: "Turin, Italy",
-        suggestion:
-          "Build comfort with basic data analysis and clear writing before term begins."
-      },
-      warsaw: {
-        name: "K. Nowak",
-        summary:
-          "Interested in European institutions, public administration, and comparative policy.",
-        year: "Year 3 (Bachelor's)",
-        degree: "Public Policy",
-        uni: "University of Warsaw",
-        origin: "Gdansk, Poland",
-        suggestion:
-          "Read primary policy reports alongside textbooks to see how concepts appear in practice."
-      },
-      tashkent: {
-        name: "D. Karimov",
-        summary:
-          "Studying applied economics, trade flows, and development questions across Central Asia.",
-        year: "Year 2 (Bachelor's)",
-        degree: "Applied Economics",
-        uni: "Westminster International University in Tashkent",
-        origin: "Samarkand, Uzbekistan",
-        suggestion:
-          "Keep short notes after lectures on what felt unclear and bring them to office hours."
-      }
-    };
-
-    const pinGroups = document.querySelectorAll(".map-pin-group");
-    const chipButtons = document.querySelectorAll(".chip-btn[data-student]");
-
-    const nameEl = document.getElementById("student-name");
-    const summaryEl = document.getElementById("student-summary");
-    const yearEl = document.getElementById("student-year");
-    const degreeEl = document.getElementById("student-degree");
-    const uniEl = document.getElementById("student-uni");
-    const originEl = document.getElementById("student-origin");
-    const suggestionEl = document.getElementById("student-suggestion");
-
-    function selectStudent(key) {
-      const data = students[key];
-      if (!data) return;
-
-      nameEl.textContent = data.name;
-      summaryEl.textContent = data.summary;
-      yearEl.textContent = data.year;
-      degreeEl.textContent = data.degree;
-      uniEl.textContent = data.uni;
-      originEl.textContent = data.origin;
-      suggestionEl.innerHTML = `<strong>Suggestion:</strong> ${data.suggestion}`;
-
-      pinGroups.forEach((pin) => {
-        pin.classList.toggle("active", pin.dataset.student === key);
-      });
-
-      chipButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.student === key);
-      });
-    }
-
-    pinGroups.forEach((pin) => {
-      pin.addEventListener("click", () => selectStudent(pin.dataset.student));
-    });
-
-    chipButtons.forEach((btn) => {
-      btn.addEventListener("click", () => selectStudent(btn.dataset.student));
-    });
-  </script>
+/* highlight current section in the menu */
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+</script>
 </body>
 </html>
