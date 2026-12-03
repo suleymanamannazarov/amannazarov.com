@@ -66,4 +66,130 @@ h2{font:400 clamp(36px,5vw,58px)/1.05 var(--serif);margin-bottom:12px}
 .idea.open .body{display:block}
 /* now */
 .now{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:1
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;gap:20px;align-items:center;box-shadow:0 4px 20px rgba(22,22,26,.04)}
+.tile .lab{color:var(--muted);font-size:14px;margin-bottom:6px}
+.tile h3{font:400 26px/1.15 var(--serif)}
+.tile span{color:var(--muted);font-size:15px}
+.cover{flex:none;width:80px;height:116px;border-radius:6px;background:#eceae2;object-fit:cover}
+/* topics */
+.topics{display:flex;flex-wrap:wrap;gap:12px}
+.topics span{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:border-color .2s,color .2s}
+.topics span:hover{border-color:var(--accent);color:var(--accent)}
+/* contact */
+.mail{font:400 clamp(28px,5vw,54px) var(--serif);text-decoration:none;border-bottom:1px solid var(--accent)}
+.links{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.links a{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--muted);transition:.2s}
+.links a:hover{color:var(--text);border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){
+ nav ul{gap:14px}nav ul a{font-size:14px}.logo{font-size:14px}
+ .hero{grid-template-columns:1fr;padding-top:96px;gap:34px}
+ .photo{order:-1;justify-self:start;max-width:260px}
+ .idea button{grid-template-columns:1fr 28px}.idea time{grid-column:1/-1}.idea .body{padding-left:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+ <a class="logo" href="#home">UNFILTERED ECON</a>
+ <ul><li><a href="#ideas">Questions</a></li><li><a href="#interviews">Conversations</a></li><li><a href="#now">Now</a></li><li><a href="#contact">Ask</a></li></ul>
+</nav></div></header>
+
+<main>
+<div class="wrap hero" id="home">
+ <div>
+  <p class="eyebrow">Suleyman Amannazarov · Economics &amp; Politics</p>
+  <h1>Questions and debates on economics and politics.</h1>
+  <p class="type"><span id="typed"></span><i aria-hidden="true"></i></p>
+  <div class="btns"><a class="btn main" href="#contact">Ask a question</a><a class="btn" href="#ideas">Read notes</a></div>
+ </div>
+ <!-- Upload your photo to images/me.jpg in GitHub, then replace the div below with:
+ <img class="photo" src="images/me.jpg" alt="Suleyman Amannazarov"> -->
+ <div class="photo" role="img" aria-label="Suleyman Amannazarov photo placeholder"></div>
+</div>
+
+<section id="ideas"><div class="wrap">
+ <p class="kicker">Open questions &amp; notes</p><h2>What I’m asking</h2>
+ <p class="sub">Notes and open questions for students, professionals, and scholars. Click any prompt to read the context.</p>
+ <div id="ideaList"></div>
+</div></section>
+
+<section id="interviews"><div class="wrap">
+ <p class="kicker">Dialogues</p><h2>Conversations &amp; perspectives</h2>
+ <p class="sub">Discussions with people studying or working across economics, policy, and public affairs.</p>
+ <div class="grid" id="epGrid"></div>
+ <p class="hint">Tip: click a card to flip it and read my notes.</p>
+</div></section>
+
+<section id="now"><div class="wrap">
+ <p class="kicker">Right now</p><h2>Reading &amp; listening</h2>
+ <p class="sub">What is on my reading list and in my headphones right now.</p>
+ <div class="now">
+  <div class="tile"><div class="cover" aria-hidden="true"></div><div><div class="lab">Currently reading</div><h3>Book title goes here</h3><span>Author name</span></div></div>
+  <div class="tile"><div><div class="lab">Listening to</div><h3>Podcast or lecture title</h3><span>Channel or speaker</span></div></div>
+ </div>
+ <h2 style="margin-top:64px;font-size:34px">Areas of discussion</h2>
+ <div class="topics" style="margin-top:18px"><span>Macroeconomics</span><span>Political Economy</span><span>Public Policy</span><span>Trade &amp; Markets</span><span>Institutions</span><span>History</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <p class="kicker">For students, professionals &amp; scholars</p><h2>Bring a question.</h2>
+ <p class="sub">Disagree with a claim, share a paper or data point, or ask about economics and politics—write directly.</p>
+ <a class="mail" href="mailto:suleyman@amannazarov.com">suleyman@amannazarov.com</a>
+ <div class="links">
+  <a href="https://www.linkedin.com/in/suleyman-amannazarov" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://x.com/yourhandle" target="_blank" rel="noopener">X (Twitter)</a>
+  <a href="https://t.me/yourhandle" target="_blank" rel="noopener">Telegram</a>
+  <a href="https://youtube.com/@yourhandle" target="_blank" rel="noopener">YouTube</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Unfiltered Econ · Suleyman Amannazarov</span><span>Milan, Italy</span></div></footer>
+
+<script>
+/* ---------- EDIT YOUR CONTENT HERE ---------- */
+const tagline = "A space for students, professionals, and scholars to test ideas and ask hard questions.";
+const ideas = [
+ {date:"Dec 2026",title:"Where do standard economic models miss political incentives?",text:"Replace this with an open question or short note for readers. Ask what students, researchers, or practitioners see on the ground that textbooks often gloss over."},
+ {date:"Nov 2026",title:"How should policy weigh short-term relief against long-term institutional capacity?",text:"A second prompt for discussion. Invite counterarguments, case studies, or readings."},
+ {date:"Oct 2026",title:"What question in economics or politics deserves more honest debate?",text:"A third prompt. Edit or add as many items as you like."}
+];
+/* youtube = the video ID (the part after v= in a YouTube link) */
+const episodes = [
+ {guest:"Guest name",title:"Conversation title goes here",youtube:"dQw4w9WgXcQ",note:"Key takeaways and questions raised during the conversation."},
+ {guest:"Guest name",title:"Another conversation",youtube:"dQw4w9WgXcQ",note:"Your notes on the second discussion."},
+ {guest:"Guest name",title:"A third conversation",youtube:"dQw4w9WgXcQ",note:"Your notes on the third discussion."}
+];
+/* -------------------------------------------- */
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// typewriter (plays once on load)
+const t=document.getElementById('typed');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){t.textContent=tagline}
+else{let i=0;(function k(){t.textContent=tagline.slice(0,i++);if(i<=tagline.length)setTimeout(k,38)})()}
+
+document.getElementById('ideaList').innerHTML=ideas.map((x,n)=>`
+ <article class="idea"><button aria-expanded="false" aria-controls="i${n}"><time>${esc(x.date)}</time><h3>${esc(x.title)}</h3><span class="plus" aria-hidden="true">+</span></button>
+ <div class="body" id="i${n}"><p>${esc(x.text)}</p></div></article>`).join('');
+document.querySelectorAll('.idea button').forEach(b=>b.onclick=()=>{
+ const o=b.closest('.idea').classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+document.getElementById('epGrid').innerHTML=episodes.map(e=>`
+ <div class="flip" role="button" tabindex="0" aria-label="${esc(e.title)}. Press to flip.">
+  <div class="in">
+   <div class="face front"><img src="https://i.ytimg.com/vi/${esc(e.youtube)}/hqdefault.jpg" alt="" loading="lazy"><div><span class="guest">${esc(e.guest)}</span><h3>${esc(e.title)}</h3></div></div>
+   <div class="face back"><div><span class="guest">My notes</span><p style="margin-top:8px">${esc(e.note)}</p></div>
+    <a class="btn main" href="https://www.youtube.com/watch?v=${esc(e.youtube)}" target="_blank" rel="noopener">Watch episode</a></div>
+  </div></div>`).join('');
+document.querySelectorAll('.flip').forEach(c=>{
+ const f=()=>c.classList.toggle('on');
+ c.addEventListener('click',e=>{if(!e.target.closest('a'))f()});
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
